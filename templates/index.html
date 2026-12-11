@@ -4,36 +4,183 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Тапсырмалар тізімі</title>
+    <title>Гаухардың тапсырмалары</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fce7f3, #f3e8ff);
+            max-width: 750px;
+            margin: 50px auto;
+            padding: 20px;
+            min-height: 100vh;
+            color: #831843;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px #db277720;
+        }
+
+        h1 {
+            color: #be185d;
+            text-align: center;
+        }
+
+        .description {
+            text-align: center;
+            color: #9d174d;
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .stat {
+            flex: 1;
+            background: #fdf2f8;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #db2777;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #f9a8d4;
+            border-radius: 12px;
+        }
+
+        button {
+            background: #db2777;
+            color: white;
+            border: none;
+            padding: 14px 22px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #be185d;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #fdf2f8;
+            padding: 18px;
+            margin: 12px 0;
+            border-radius: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        a {
+            color: #db2777;
+            margin-left: 10px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        s {
+            color: #9ca3af;
+        }
+
+        footer {
+            text-align: center;
+            border-top: 1px solid #fbcfe8;
+            padding-top: 20px;
+            margin-top: 30px;
+            font-size: 13px;
+            color: #9d174d;
+        }
+    </style>
 </head>
 
 <body>
-    <h1>Гаухардың тапсырмалар тізімі</h1>
+<div class="container">
 
-    <p>Күнделікті тапсырмаларды жоспарлауға және басқаруға арналған веб-қосымша.</p>
+    <h1>🌸 Гаухардың тапсырмалар тізімі</h1>
+
+    <p class="description">
+        Күнделікті тапсырмаларды жоспарлау және басқару
+    </p>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="number">{{ tasks | length }}</div>
+            Барлық тапсырмалар
+        </div>
+
+        <div class="stat">
+            <div class="number">
+                {{ tasks | selectattr('done') | list | length }}
+            </div>
+            Орындалған тапсырмалар
+        </div>
+
+        <div class="stat">
+            <div class="number">
+                {{ tasks | rejectattr('done') | list | length }}
+            </div>
+            Қалған тапсырмалар
+        </div>
+    </div>
 
     <form method="post">
         <input name="title"
-               placeholder="Жаңа тапсырма"
+               placeholder="Жаңа тапсырма енгізіңіз..."
                required>
-        <button type="submit">Қосу</button>
+        <button type="submit">+ Қосу</button>
     </form>
 
     <ul>
         {% for task in tasks %}
         <li>
             {% if task.done %}
-                <s>{{ task.title }}</s>
+                ✅ <s>{{ task.title }}</s>
             {% else %}
-                {{ task.title }}
+                🌷 {{ task.title }}
             {% endif %}
 
             <a href="/done/{{ loop.index0 }}">Орындалды</a>
             <a href="/delete/{{ loop.index0 }}">Жою</a>
         </li>
+
         {% else %}
             <li>Әзірге тапсырма жоқ.</li>
         {% endfor %}
     </ul>
+
+    <footer>
+        <p>Әзірлеуші: Гаухар</p>
+        <p>Пән: Бұлтты есептеулер</p>
+        <p>Зертханалық жұмыс №15</p>
+        <p>Әл-Фараби атындағы ҚазҰУ</p>
+    </footer>
+
+</div>
 </body>
 </html>
